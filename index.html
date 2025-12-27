@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angelie ✨ | A Letter for You</title>
+  
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #a18cd1);
+      background-size: 300% 300%;
+      animation: gradientMove 10s ease infinite;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      animation: fadeDown 1.5s ease;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      border-radius: 25px;
+      padding: 35px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter {
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+
+    .letter span {
+      color: #ffe6f3;
+      font-weight: 600;
+    }
+
+    .center {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      background: #fff;
+      color: #ff5fa2;
+      border: none;
+      padding: 14px 35px;
+      border-radius: 35px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe3f0;
+    }
+
+    .quote {
+      font-size: 1.3rem;
+      font-style: italic;
+      text-align: center;
+      margin-top: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      color: rgba(255,255,255,0.8);
+      animation: floatUp 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(0.8); opacity: 1; }
+      to { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Angelie ✨</h1>
+    <p>A reminder of how strong, kind, and amazing you are</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <div class="letter" id="letter">
+        Dear <span>Angelie</span>,<br><br>
+        This page exists for one simple reason — to remind you of your worth.
+        You are someone who carries quiet strength, kindness, and warmth that
+        often goes unnoticed by the world, but never by the people who truly see you.
+        <br><br>
+        Even on days when you feel tired, unsure, or overwhelmed, remember this:
+        you have already survived moments you once thought were impossible.
+        Your heart is gentle, yet resilient. Your presence matters more than you realize.
+        <br><br>
+        Keep moving forward, even slowly. Growth doesn’t always roar sometimes it whispers.
+        And you, Angelie, are growing into someone truly inspiring.
+        <br><br>
+        Never doubt that you are enough. You always have been.
+        <br><br>
+        — From someone who believes in you 💖
+      </div>
+    </div>
+
+    <div class="card center">
+      <button onclick="changeQuote()">Click for Motivation ✨</button>
+      <div class="quote" id="quote">"You are stronger than you think."</div>
+    </div>
+
+  </div>
+
+  <footer>
+    Made with care, just for Angelie 💕
+  </footer>
+
+  <script>
+    const quotes = [
+      "You are stronger than you think.",
+      "Your kindness is your superpower.",
+      "Progress, not perfection.",
+      "You matter. More than you know.",
+      "Even small steps move you forward."
+    ];
+
+    function changeQuote() {
+      const quote = document.getElementById('quote');
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      quote.textContent = `"${random}"`;
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
